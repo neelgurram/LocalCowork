@@ -1,0 +1,109 @@
+<!-- Page shell: left sidebar (sessions, memory), chat column, right panel (files, preview, changes). -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Cowork</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="custom.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand"><span class="mark"></span>Local Cowork</div>
+    <button id="new-session" class="btn wide"><span data-icon="plus"></span>New session</button>
+    <div class="tabs" id="side-tabs">
+      <button data-tab="sessions" class="on">Sessions</button>
+      <button data-tab="memory">Memory <span id="mem-count" class="count"></span></button>
+    </div>
+    <div id="side-sessions" class="side-body"><div id="session-list"></div></div>
+    <div id="side-memory" class="side-body" hidden>
+      <div class="field-row">
+        <input id="mem-search" class="input" placeholder="Search memory" autocomplete="off">
+        <button id="mem-add" class="icon-btn" title="Add a memory" data-icon="plus"></button>
+      </div>
+      <div id="mem-list"></div>
+      <div class="side-label">Memory log</div>
+      <div id="mem-log"></div>
+    </div>
+    <div id="status" class="side-foot"></div>
+  </aside>
+
+  <main id="main">
+    <header id="topbar">
+      <button id="toggle-sidebar" class="icon-btn" title="Toggle sidebar" data-icon="sidebar"></button>
+      <button id="session-title" class="title-btn" title="Rename session"></button>
+      <div class="spacer"></div>
+      <div id="topbar-extra"></div>
+      <button id="workspace-chip" class="chip-btn" title="Change workspace folder"></button>
+      <button id="toggle-panel" class="icon-btn" title="Toggle right panel" data-icon="panel"></button>
+    </header>
+    <div id="messages"></div>
+    <div id="composer">
+      <div class="composer-box">
+        <textarea id="input" rows="1" spellcheck="false"></textarea>
+        <div class="composer-row">
+          <div class="seg" id="mode-seg">
+            <button data-mode="cowork">Cowork</button>
+            <button data-mode="chat">Chat</button>
+            <button data-mode="modify">Modify App</button>
+          </div>
+          <button class="pill" id="perm-btn" title="Permission mode"></button>
+          <div class="spacer"></div>
+          <button class="pill" id="model-btn" title="Model"></button>
+          <button class="pill" id="effort-btn" title="Effort"></button>
+          <button class="pill" id="ctx-btn" title="Context window"></button>
+          <button id="send-btn" class="send" title="Send (Enter)"></button>
+        </div>
+      </div>
+      <div id="composer-hint"></div>
+    </div>
+  </main>
+
+  <aside id="panel">
+    <div class="tabs" id="panel-tabs">
+      <button data-tab="files" class="on">Files</button>
+      <button data-tab="preview">Preview</button>
+      <button data-tab="changes">Changes <span id="changes-count" class="count"></span></button>
+    </div>
+    <section id="tab-files">
+      <div id="browser">
+        <div class="bar"><div id="crumbs"></div><div class="spacer"></div><button id="files-refresh" class="icon-btn" title="Refresh" data-icon="refresh"></button></div>
+        <div id="file-list"></div>
+      </div>
+      <div id="viewer" hidden>
+        <div class="bar">
+          <button id="viewer-back" class="icon-btn" title="Back to files" data-icon="back"></button>
+          <span id="viewer-name"></span>
+          <div class="spacer"></div>
+          <button id="viewer-preview" class="btn sm">Preview</button>
+          <button id="viewer-edit" class="btn sm">Edit</button>
+          <button id="viewer-save" class="btn sm primary" hidden>Save</button>
+        </div>
+        <div id="viewer-body"></div>
+      </div>
+    </section>
+    <section id="tab-preview" hidden>
+      <div class="bar"><span id="preview-label">Nothing to preview</span><div class="spacer"></div><button id="preview-reload" class="icon-btn" title="Reload preview" data-icon="refresh"></button></div>
+      <div id="preview-wrap"><iframe id="preview-frame" title="Preview"></iframe></div>
+    </section>
+    <section id="tab-changes" hidden><div id="changes-body"></div></section>
+  </aside>
+</div>
+<div id="overlay"></div>
+
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/composer.js"></script>
+<script src="js/sessions.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/files.js"></script>
+<script src="js/changes.js"></script>
+<script src="js/main.js"></script>
+<script src="custom.js"></script>
+</body>
+</html>
