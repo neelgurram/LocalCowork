@@ -53,6 +53,7 @@ static/             frontend (plain HTML/CSS/JS, no build step)
 static/custom.js    where Modify App puts new UI features
 data/               SQLite database and backups (git-ignored)
 workspace/          default workspace folder
+DESIGN.md           design tokens and UI rules for the frontend
 ```
 
 ## Limits worth knowing
