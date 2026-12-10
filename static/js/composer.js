@@ -52,6 +52,7 @@
       const b = App.$('#send-btn');
       b.innerHTML = App.icon(busy ? 'stop' : 'send', 16);
       b.title = busy ? 'Stop' : 'Send (Enter)';
+      App.$('#app').classList.toggle('busy', busy);  // drives the live states in CSS (stop ring, caret)
     },
   };
 

@@ -7,6 +7,7 @@
   <title>Local Cowork</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/composer.css">
   <link rel="stylesheet" href="css/panel.css">
   <link rel="stylesheet" href="custom.css">
 </head>
@@ -47,9 +48,9 @@
         <textarea id="input" rows="1" spellcheck="false"></textarea>
         <div class="composer-row">
           <div class="seg" id="mode-seg">
-            <button data-mode="cowork">Cowork</button>
-            <button data-mode="chat">Chat</button>
-            <button data-mode="modify">Modify App</button>
+            <button data-mode="cowork" title="Tools on"><span data-icon="spark"></span>Cowork</button>
+            <button data-mode="chat" title="Tools off"><span data-icon="chat"></span>Chat</button>
+            <button data-mode="modify" title="Edit this app's own source"><span data-icon="code"></span>Modify App</button>
           </div>
           <button class="pill" id="perm-btn" title="Permission mode"></button>
           <div class="spacer"></div>
@@ -59,7 +60,10 @@
           <button id="send-btn" class="send" title="Send (Enter)"></button>
         </div>
       </div>
-      <div id="composer-hint"></div>
+      <div class="composer-foot">
+        <div id="composer-hint"></div>
+        <div class="keys"><span><kbd>Enter</kbd>send</span><span><kbd>Shift</kbd><kbd>Enter</kbd>new line</span></div>
+      </div>
     </div>
   </main>
 
